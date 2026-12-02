@@ -40,7 +40,7 @@ public final class WaitManager {
         Objects.requireNonNull(duration, name + " cannot be null!");
 
         if (duration.isZero() || duration.isNegative()) {
-            throw new IllegalArgumentException(name +  " cannot be negative!");
+            throw new IllegalArgumentException(name +  " must be positive!");
         }
     }
 
