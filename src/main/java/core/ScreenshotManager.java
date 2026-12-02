@@ -4,6 +4,7 @@ package core;
 import org.openqa.selenium.OutputType;
 import org.openqa.selenium.TakesScreenshot;
 import org.openqa.selenium.WebDriver;
+import org.slf4j.Logger;
 
 import java.io.IOException;
 
@@ -18,6 +19,7 @@ import java.util.Objects;
 
 public final class ScreenshotManager {
 
+    private static final Logger log = LoggingManager.getLogger(ScreenshotManager.class);
     private static final DateTimeFormatter TIMESTAMP_FORMAT =
             DateTimeFormatter.ofPattern("ddMMyyyy-HHmmss-SSS");
 
@@ -101,6 +103,11 @@ public final class ScreenshotManager {
                 screenshotBytes,
                 StandardOpenOption.CREATE_NEW,
                 StandardOpenOption.WRITE
+        );
+
+        log.info(
+                "Screenshot saved successfully: {}",
+                destination.toAbsolutePath()
         );
 
     }

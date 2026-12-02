@@ -23,8 +23,6 @@ public class LoginTest extends BaseTest {
     @Test
     public void invalidLoginTest() {
 
-//        getDriver().get("https://opensource-demo.orangehrmlive.com/web/index.php/auth/login");
-
         LoginPage loginPage = new LoginPage(getDriver(), createWaitManager());
 
         loginPage.login("test@example.com", "password123");
@@ -36,8 +34,6 @@ public class LoginTest extends BaseTest {
 
     @Test
     public void errorMessageVisibilityTest() {
-
-//        getDriver().get("https://opensource-demo.orangehrmlive.com/web/index.php/auth/login");
 
         LoginPage loginPage = new LoginPage(getDriver(), createWaitManager());
 

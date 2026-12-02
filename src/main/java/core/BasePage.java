@@ -2,11 +2,13 @@
 package core;
 
 import org.openqa.selenium.*;
+import org.slf4j.Logger;
 
 import java.util.Objects;
 
 public abstract class BasePage {
 
+    private static final Logger log = LoggingManager.getLogger(BasePage.class);
     protected final WebDriver driver;
     private final WaitManager waitManager;
 //    private final JavascriptExecutor js;
@@ -31,7 +33,19 @@ public abstract class BasePage {
     }
 
     protected void click(By locator) {
+        log.debug(
+                "Page={} Clicking element: {}",
+                getClass().getSimpleName(),
+                locator
+        );
+
         waitForClickable(locator).click();
+
+        log.debug(
+                "Page={} Click completed: {}",
+                getClass().getSimpleName(),
+                locator
+        );
     }
 
 //    protected void jsClick(By locator) {
@@ -41,6 +55,12 @@ public abstract class BasePage {
 
     protected void type(By locator, String text) {
         Objects.requireNonNull(text, "Input text cannot be null");
+
+        log.debug(
+                "Page={} Typing into element: {}",
+                getClass().getSimpleName(),
+                locator
+        );
 
         WebElement element = waitForVisible(locator);
         element.clear();
