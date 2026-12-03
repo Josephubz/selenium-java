@@ -38,7 +38,7 @@ public final class ScreenshotManager {
     }
 
 
-    public void captureViewport(
+    public Path captureViewport(
             WebDriver driver,
             String testClass,
             String testMethod
@@ -105,10 +105,7 @@ public final class ScreenshotManager {
                 StandardOpenOption.WRITE
         );
 
-        log.info(
-                "Screenshot saved successfully: {}",
-                destination.toAbsolutePath()
-        );
+        return destination;
 
     }
 

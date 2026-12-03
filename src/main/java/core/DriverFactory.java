@@ -30,7 +30,7 @@ public final class DriverFactory {
                 headless
         );
 
-        WebDriver driver = switch (browser) {
+        WebDriver driver = switch (browser.toLowerCase()) {
             case "chrome" -> createChromeDriver(headless);
             case "firefox" -> createFirefoxDriver(headless);
             case "edge" -> createEdgeDriver(headless);

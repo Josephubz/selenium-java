@@ -3,17 +3,17 @@
 
 <suite
     name="SeleniumAutomationSuite"
-    parallel="methods"
+    parallel="false"
     thread-count="3">
 
+    <listeners>
+        <listener class-name="core.TestListener"/>
+    </listeners>
+
     <test name="UI Tests">
-
         <classes>
-
             <class name="tests.LoginTest"/>
-
         </classes>
-
     </test>
 
 </suite>

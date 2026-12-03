@@ -9,7 +9,7 @@ import org.testng.annotations.Test;
 
 public class LoginTest extends BaseTest {
 
-    @Test (priority = 1)
+    @Test ()
     public void successfulLoginTest() {
 
         LoginPage loginPage = new LoginPage(getDriver(), createWaitManager());

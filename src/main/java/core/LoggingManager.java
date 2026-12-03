@@ -12,11 +12,8 @@ public final class LoggingManager {
     private static final String TEST_CLASS_KEY = "testClass";
     private static final String TEST_METHOD_KEY = "testMethod";
 
-
-    // Prevent object creation
     private LoggingManager() {
     }
-
 
     // ==================================
     // LOGGER CREATION

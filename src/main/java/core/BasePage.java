@@ -67,12 +67,6 @@ public abstract class BasePage {
         element.sendKeys(text);
     }
 
-
-    protected void clear(By locator) {
-        waitForVisible(locator).clear();
-    }
-
-
     protected String getText(By locator) {
         return waitForVisible(locator).getText();
     }
