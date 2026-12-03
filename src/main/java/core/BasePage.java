@@ -75,14 +75,6 @@ public abstract class BasePage {
         return waitForVisible(locator).getAttribute(attributeName);
     }
 
-    protected String getPageTitle() {
-        return driver.getTitle();
-    }
-
-    protected String getCurrentUrl() {
-        return driver.getCurrentUrl();
-    }
-
     protected boolean isVisible(By locator) {
         try {
             waitForVisible(locator);
@@ -99,6 +91,10 @@ public abstract class BasePage {
 
     protected void acceptAlert() {
         waitManager.untilAlertPresent().accept();
+    }
+
+    public void waitForUrlContains(String url) {
+        waitManager.untilUrlContains(url);
     }
 
 }

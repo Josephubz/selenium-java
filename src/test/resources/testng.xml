@@ -8,9 +8,10 @@
 
     <listeners>
         <listener class-name="core.TestListener"/>
+        <listener class-name="core.RetryListener"/>
     </listeners>
 
-    <test name="UI Tests">
+    <test name="Login Tests">
         <classes>
             <class name="tests.LoginTest"/>
         </classes>

@@ -68,4 +68,8 @@ public final class WaitManager {
         wait.until(ExpectedConditions.titleContains(text));
     }
 
+    public void untilUrlContains(String text) {
+        wait.until(ExpectedConditions.urlContains(text));
+    }
+
 }

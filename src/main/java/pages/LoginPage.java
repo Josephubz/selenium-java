@@ -20,7 +20,10 @@ public class LoginPage extends BasePage {
 
     private final By errorMessage = By.xpath("//div[@role='alert']");
 
-    private final By inputErrorMessage =
+    private final By usernameInputErrorMessage =
+            By.xpath("//input[@name='username']/following::span[text()='Required']");
+
+    private final By passwordInputErrorMessage =
             By.xpath("//input[@name='password']/following::span[text()='Required']");
 
 
@@ -48,8 +51,12 @@ public class LoginPage extends BasePage {
         return getText(errorMessage);
     }
 
-    public String getInputErrorMessage() {
-        return getText(inputErrorMessage);
+    public String getPasswordInputErrorMessage() {
+        return getText(passwordInputErrorMessage);
+    }
+
+    public String getUsernameInputErrorMessage() {
+        return getText(usernameInputErrorMessage);
     }
 
 
