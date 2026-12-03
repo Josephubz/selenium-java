@@ -4,6 +4,7 @@ package core;
 import org.openqa.selenium.OutputType;
 import org.openqa.selenium.TakesScreenshot;
 import org.openqa.selenium.WebDriver;
+import org.slf4j.Logger;
 
 import java.io.IOException;
 
@@ -18,6 +19,7 @@ import java.util.Objects;
 
 public final class ScreenshotManager {
 
+    private static final Logger log = LoggingManager.getLogger(ScreenshotManager.class);
     private static final DateTimeFormatter TIMESTAMP_FORMAT =
             DateTimeFormatter.ofPattern("ddMMyyyy-HHmmss-SSS");
 
@@ -36,7 +38,7 @@ public final class ScreenshotManager {
     }
 
 
-    public void captureViewport(
+    public Path captureViewport(
             WebDriver driver,
             String testClass,
             String testMethod
@@ -102,6 +104,8 @@ public final class ScreenshotManager {
                 StandardOpenOption.CREATE_NEW,
                 StandardOpenOption.WRITE
         );
+
+        return destination;
 
     }
 

@@ -10,9 +10,12 @@ import org.openqa.selenium.chrome.ChromeOptions;
 import org.openqa.selenium.firefox.FirefoxOptions;
 import org.openqa.selenium.edge.EdgeOptions;
 import org.openqa.selenium.Dimension;
+import org.slf4j.Logger;
 
 
 public final class DriverFactory {
+
+    private static final Logger log = LoggingManager.getLogger(DriverFactory.class);
 
     private DriverFactory() {}
 
@@ -21,7 +24,13 @@ public final class DriverFactory {
         String browser = ConfigReader.getString("browser", "chrome");
         boolean headless = ConfigReader.getBoolean("headless", false);
 
-        WebDriver driver = switch (browser) {
+        log.info(
+                "Creating browser. Browser={}, Headless={}",
+                browser,
+                headless
+        );
+
+        WebDriver driver = switch (browser.toLowerCase()) {
             case "chrome" -> createChromeDriver(headless);
             case "firefox" -> createFirefoxDriver(headless);
             case "edge" -> createEdgeDriver(headless);
@@ -31,6 +40,7 @@ public final class DriverFactory {
         };
 
         configureDriver(driver, headless);
+        log.info("Browser configuration completed");
         return driver;
     }
 
