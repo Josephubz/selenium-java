@@ -1,6 +1,8 @@
 
-package core;
+package com.automation.driver;
 
+import com.automation.utils.ConfigReader;
+import com.automation.utils.LoggingManager;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.chrome.ChromeDriver;
 import org.openqa.selenium.firefox.FirefoxDriver;

@@ -1,6 +1,7 @@
 package tests;
 
-import core.ConfigReader;
+import base.BaseTest;
+import com.automation.utils.ConfigReader;
 import org.testng.Assert;
 import pages.DashboardPage;
 import pages.LoginPage;

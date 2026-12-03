@@ -1,5 +1,5 @@
 
-package core;
+package com.automation.utils;
 
 import java.io.IOException;
 import java.io.InputStream;

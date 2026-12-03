@@ -1,6 +1,8 @@
 
-package core;
+package pages;
 
+import com.automation.utils.LoggingManager;
+import com.automation.utils.WaitManager;
 import org.openqa.selenium.*;
 import org.slf4j.Logger;
 

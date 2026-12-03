@@ -1,4 +1,4 @@
-package core;
+package com.automation.driver;
 
 import org.openqa.selenium.WebDriver;
 

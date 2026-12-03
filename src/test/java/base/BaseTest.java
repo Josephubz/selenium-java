@@ -1,7 +1,9 @@
-package tests;
+package base;
 
 
-import core.*;
+import com.automation.driver.DriverFactory;
+import com.automation.driver.DriverManager;
+import com.automation.utils.*;
 import org.openqa.selenium.WebDriver;
 import org.slf4j.Logger;
 import org.testng.ITestResult;

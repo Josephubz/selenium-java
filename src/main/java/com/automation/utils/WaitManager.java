@@ -1,4 +1,4 @@
-package core;
+package com.automation.utils;
 
 import org.openqa.selenium.Alert;
 import org.openqa.selenium.By;

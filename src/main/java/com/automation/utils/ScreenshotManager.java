@@ -1,5 +1,5 @@
 
-package core;
+package com.automation.utils;
 
 import org.openqa.selenium.OutputType;
 import org.openqa.selenium.TakesScreenshot;

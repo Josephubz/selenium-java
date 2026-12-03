@@ -1,6 +1,10 @@
 
-package core;
+package com.automation.listeners;
 
+import com.automation.utils.ConfigReader;
+import com.automation.driver.DriverManager;
+import com.automation.utils.LoggingManager;
+import com.automation.utils.ScreenshotManager;
 import org.openqa.selenium.WebDriver;
 import org.slf4j.Logger;
 import org.testng.ITestContext;

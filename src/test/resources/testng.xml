@@ -7,8 +7,8 @@
     thread-count="3">
 
     <listeners>
-        <listener class-name="core.TestListener"/>
-        <listener class-name="core.RetryListener"/>
+        <listener class-name="com.automation.listeners.TestListener"/>
+        <listener class-name="com.automation.listeners.RetryListener"/>
     </listeners>
 
     <test name="Login Tests">
