@@ -11,8 +11,8 @@ import testData.DataProviders;
 
 public class LoginTest extends BaseTest {
 
-    @Test (dataProvider = "loginData", dataProviderClass = DataProviders.class)
-    public void loginTest(String username, String password, boolean status) {
+    @Test (groups = {"smoke", "regression"}, dataProvider = "loginData", dataProviderClass = DataProviders.class)
+    public void verifyLoginTest(String username, String password, boolean status) {
 
         LoginPage loginPage = new LoginPage(getDriver(), createWaitManager());
 
@@ -29,14 +29,14 @@ public class LoginTest extends BaseTest {
 
     }
 
-    @Test(dataProvider = "emptyLoginData",  dataProviderClass = DataProviders.class)
-    public void errorMessageVisibilityTest(String username, String password, String whichField) {
+    @Test(groups = {"sanity", "regression", }, dataProvider = "emptyLoginData",  dataProviderClass = DataProviders.class)
+    public void errorMessageVisibilityTest(String username, String password, String emptyField) {
 
         LoginPage loginPage = new LoginPage(getDriver(), createWaitManager());
 
         loginPage.login(username, password);
 
-        switch (whichField) {
+        switch (emptyField) {
             case "username" -> {
                 String usernameErrorMessage = loginPage.getUsernameInputErrorMessage();
                 Assert.assertEquals(usernameErrorMessage, "Required",  "Username input error message not matches");
@@ -55,12 +55,12 @@ public class LoginTest extends BaseTest {
                 Assert.assertEquals(passwordErrorMessage, "Required",  "Password input error message not matches");
             }
             default -> throw new IllegalArgumentException(
-                    "Unsupported field: " + whichField
+                    "Unsupported field: " + emptyField
             );
         }
     }
 
-    @Test
+    @Test(groups = {"smoke","regression"})
     public void logoutTest(){
 
         LoginPage loginPage = new LoginPage(getDriver(), createWaitManager());

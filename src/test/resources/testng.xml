@@ -3,7 +3,7 @@
 
 <suite
     name="SeleniumAutomationSuite"
-    parallel="false"
+    parallel="methods"
     thread-count="3">
 
     <listeners>
@@ -12,6 +12,12 @@
     </listeners>
 
     <test name="Login Tests">
+        <groups>
+            <run>
+                <include name="sanity"/>
+            </run>
+        </groups>
+
         <classes>
             <class name="tests.LoginTest"/>
         </classes>

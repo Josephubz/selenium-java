@@ -5,6 +5,7 @@ import com.automation.utils.ConfigReader;
 import com.automation.driver.DriverManager;
 import com.automation.utils.LoggingManager;
 import com.automation.utils.ScreenshotManager;
+import com.aventstack.extentreports.ExtentTest;
 import org.openqa.selenium.WebDriver;
 import org.slf4j.Logger;
 import org.testng.ITestContext;
@@ -30,6 +31,11 @@ public class TestListener implements ITestListener {
     public void onTestStart(ITestResult result) {
         String testName = getTestIdentifier(result);
 
+        ExtentTest test = ReportManager.getInstance()
+                .createTest(result.getMethod().getMethodName());
+
+        ExtentTestManager.setTest(test);
+
         log.info("TEST STARTED: {}", testName);
     }
 
@@ -38,6 +44,11 @@ public class TestListener implements ITestListener {
         String testName = getTestIdentifier(result);
 
         log.info("TEST PASSED: {}", testName);
+
+        ExtentTestManager.getTest()
+                .pass("Test Passed");
+
+        ExtentTestManager.unload();
     }
 
     @Override
@@ -51,7 +62,21 @@ public class TestListener implements ITestListener {
             log.error("Failure details:", failure);
         }
 
-        captureFailureScreenshot(result);
+        Path screenshotPath = captureFailureScreenshot(result);
+
+        ExtentTestManager.getTest()
+                .fail(result.getThrowable());
+
+        if (screenshotPath != null) {
+            try {
+                ExtentTestManager.getTest().addScreenCaptureFromPath(
+                        screenshotPath.toAbsolutePath().toString());
+            } catch (Exception e) {
+                log.error("Failed to attach screenshot to report", e);
+            }
+        }
+
+        ExtentTestManager.unload();
     }
 
     @Override
@@ -64,6 +89,11 @@ public class TestListener implements ITestListener {
         if (reason != null) {
             log.warn("Skip reason:", reason);
         }
+
+        ExtentTestManager.getTest()
+                .skip("Test Skipped");
+
+        ExtentTestManager.unload();
     }
 
     @Override
@@ -85,6 +115,8 @@ public class TestListener implements ITestListener {
                 context.getFailedTests().size(),
                 context.getSkippedTests().size()
         );
+
+        ReportManager.getInstance().flush();
     }
 
     private String getTestIdentifier(ITestResult result) {
@@ -99,7 +131,7 @@ public class TestListener implements ITestListener {
         return className + "." + methodName;
     }
 
-    private void captureFailureScreenshot(ITestResult result) {
+    private Path captureFailureScreenshot(ITestResult result) {
 
         WebDriver driver = DriverManager.getDriver();
 
@@ -123,12 +155,15 @@ public class TestListener implements ITestListener {
                     destination.toAbsolutePath()
             );
 
+            return destination;
+
         } catch (Exception e) {
             log.error(
                     "Could not capture failure screenshot for {}",
                     getTestIdentifier(result),
                     e
             );
+            return null;
         }
     }
 }
